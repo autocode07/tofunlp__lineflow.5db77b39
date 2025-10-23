@@ -36,10 +36,6 @@ class DatasetMixin(metaclass=ABCMeta):
             yield None
 
     @abstractmethod
-    def get_example(self, i: int) -> Any:
-        raise IndexError
-
-    @abstractmethod
     def __len__(self) -> int:
         return 0
 
