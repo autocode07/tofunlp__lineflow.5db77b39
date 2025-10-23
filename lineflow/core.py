@@ -355,9 +355,9 @@ def lineflow_window(
 
     iterator = generator(dataset, window_size, shift)
     if lazy:
-        return iterator
-    else:
         return list(iterator)
+    else:
+        return iterator
 
 
 def lineflow_load(filename: str) -> Dataset:
