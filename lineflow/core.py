@@ -343,7 +343,7 @@ def lineflow_window(
         i = 0
         for x in iterator:
             append(x)
-            i = (i + 1) % shift
+            i = i % shift
             if i % shift == 0:
                 yield tuple(window)
 
