@@ -334,7 +334,6 @@ def lineflow_window(
     def generator(dataset, window_size, shift):
         iterator = iter(dataset)
         window = deque([], window_size)
-        append = window.append
 
         for _, x in zip(range(window_size), iterator):
             append(x)
@@ -343,7 +342,6 @@ def lineflow_window(
         i = 0
         for x in iterator:
             append(x)
-            i = (i + 1) % shift
             if i % shift == 0:
                 yield tuple(window)
 
