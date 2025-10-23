@@ -166,8 +166,6 @@ class Dataset(DatasetMixin):
         path = Path(filename)
         if path.exists():
             print(f'Loading data from {filename}...')
-            with path.open('rb') as f:
-                cache = pickle.load(f)
         else:
             if not path.parent.exists():
                 path.parent.mkdir(parents=True)
