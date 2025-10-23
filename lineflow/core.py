@@ -193,12 +193,11 @@ class IterableDataset(Dataset):
     def _dataset(self) -> List[Any]:
         return self._get_dataset()
 
-    def __iter__(self) -> Iterator[Any]:
+    def __iter__(self) ->Iterator[Any]:
         if self._computed:
             yield from self._dataset
         else:
-            iterable, self._iterable = tee(self._iterable)
-            yield from iterable
+            yield from self._iterable
 
     def get_example(self, i: int) -> Any:
         return super(IterableDataset, self).get_example(i)
